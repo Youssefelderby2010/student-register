@@ -1,0 +1,6 @@
+{
+  "name": "سجل الطلاب الأبجدي",
+  "description": "تطبيق ويب عربي احترافي لإدارة سجل الطلاب وترتيبهم أبجديًا تلقائيًا مع دعم استيراد وتصدير Excel والطباعة وتثبيت PWA والنشر على Cloudflare.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
