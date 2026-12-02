@@ -1,13 +1,10 @@
+
 name = "alphabetical-student-register"
 compatibility_date = "2025-10-01"
 pages_build_output_dir = "dist"
 
-# Cloudflare D1 Database Binding
-# 1. Create database: npx wrangler d1 create student-register-db
-# 2. Replace database_id below with the ID returned by Wrangler
-# 3. Apply schema: npx wrangler d1 migrations apply student-register-db --remote
 [[d1_databases]]
 binding = "DB"
 database_name = "student-register-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "b96a3301-f9db-4548-9ffd-feab6df5d06b"
 migrations_dir = "migrations"
