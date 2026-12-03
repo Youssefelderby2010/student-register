@@ -18,7 +18,6 @@ import type {
   GradeLevelValue,
   NumberedStudent,
   PrintOptions,
-  StorageBackendMode,
   Student,
   StudentInput,
 } from './types/student';
@@ -46,7 +45,7 @@ import { DeleteConfirmModal } from './components/DeleteConfirmModal';
 import { PrintPreviewModal } from './components/PrintPreviewModal';
 import { PrintableRoster } from './components/PrintableRoster';
 import { ClassroomsView } from './components/ClassroomsView';
-import { DeploymentGuideView } from './components/DeploymentGuideView';
+import { AboutUsView } from './components/AboutUsView';
 import { PasscodeLoginModal } from './components/PasscodeLoginModal';
 import { StatisticsBar } from './components/StatisticsBar';
 import { SchoolSummaryReportView } from './components/SchoolSummaryReportView';
@@ -71,7 +70,7 @@ import {
   isEducationStageValue,
 } from './utils/stages';
 
-type ActiveTab = 'students' | 'summary' | 'classrooms' | 'deploy';
+type ActiveTab = 'students' | 'summary' | 'classrooms' | 'about';
 type StageFilterValue = 'all' | EducationStageValue;
 type GradeFilterValue = 'all' | GradeLevelValue | '__unspecified__';
 
@@ -82,7 +81,6 @@ export default function App() {
   const [errorMessage, setErrorMessage] = useState('');
   const [noticeMessage, setNoticeMessage] = useState('');
 
-  const [backendMode, setBackendMode] = useState<StorageBackendMode>('local-indexeddb');
   const [authRequired, setAuthRequired] = useState(false);
   const [authenticated, setAuthenticated] = useState(true);
 
@@ -143,7 +141,6 @@ export default function App() {
       const status = await detectStorageBackend();
       if (!active) return;
 
-      setBackendMode(status.mode);
       setAuthRequired(status.authRequired);
       setAuthenticated(status.authenticated);
 
@@ -558,14 +555,14 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('deploy')}
+              onClick={() => setActiveTab('about')}
               className={`py-1 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
-                activeTab === 'deploy'
+                activeTab === 'about'
                   ? 'border-teal-700 text-teal-800 font-semibold'
                   : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
-              دليل النشر
+              من نحن
             </button>
           </nav>
 
@@ -622,14 +619,14 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('deploy')}
+              onClick={() => setActiveTab('about')}
               className={`py-2.5 whitespace-nowrap shrink-0 border-b-2 ${
-                activeTab === 'deploy'
+                activeTab === 'about'
                   ? 'border-teal-700 text-teal-800 font-semibold'
                   : 'border-transparent text-slate-600'
               }`}
             >
-              دليل النشر
+              من نحن
             </button>
           </nav>
         </div>
@@ -638,8 +635,8 @@ export default function App() {
       <main className="no-print mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {authRequired && !authenticated ? (
           <PasscodeLoginModal onLogin={handlePasscodeLogin} />
-        ) : activeTab === 'deploy' ? (
-          <DeploymentGuideView backendMode={backendMode} />
+        ) : activeTab === 'about' ? (
+          <AboutUsView />
         ) : activeTab === 'summary' ? (
           <SchoolSummaryReportView
             students={sortedStudents}
